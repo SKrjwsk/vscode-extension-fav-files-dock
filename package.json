@@ -1,0 +1,223 @@
+{
+  "name": "fav-files-dock",
+  "displayName": "Fav Files Dock",
+  "description": "Mark files with a star in Explorer and find them in a Favorites panel grouped by folder, with one list per open folder and nothing written to your project.",
+  "version": "0.1.0",
+  "publisher": "skrjwsk",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SKrjwsk/vscode-extension-fav-files-dock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SKrjwsk/vscode-extension-fav-files-dock/issues"
+  },
+  "homepage": "https://github.com/SKrjwsk/vscode-extension-fav-files-dock#readme",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "favorites",
+    "bookmarks",
+    "files",
+    "explorer",
+    "star",
+    "pinned files"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "skFavFiles",
+          "title": "Favorites",
+          "icon": "media/star.svg"
+        }
+      ]
+    },
+    "views": {
+      "skFavFiles": [
+        {
+          "id": "skFavFiles.list",
+          "name": "Favorites"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "skFavFiles.list",
+        "contents": "Open a folder to use favorites.",
+        "when": "workbenchState == empty"
+      },
+      {
+        "view": "skFavFiles.list",
+        "contents": "No favorites yet.\nRight-click a file in Explorer and choose Add to Favorites, or click the star in the editor title.",
+        "when": "workbenchState != empty"
+      }
+    ],
+    "commands": [
+      {
+        "command": "skFavFiles.add",
+        "title": "Add to Favorites",
+        "category": "Fav Files",
+        "icon": "$(star-empty)"
+      },
+      {
+        "command": "skFavFiles.remove",
+        "title": "Remove from Favorites",
+        "category": "Fav Files",
+        "icon": "$(star-full)"
+      },
+      {
+        "command": "skFavFiles.toggle",
+        "title": "Toggle Favorite",
+        "category": "Fav Files"
+      },
+      {
+        "command": "skFavFiles.openEntry",
+        "title": "Open",
+        "category": "Fav Files"
+      },
+      {
+        "command": "skFavFiles.removeEntry",
+        "title": "Remove from Favorites",
+        "category": "Fav Files",
+        "icon": "$(close)"
+      },
+      {
+        "command": "skFavFiles.removeGroup",
+        "title": "Remove All in Folder",
+        "category": "Fav Files"
+      },
+      {
+        "command": "skFavFiles.reveal",
+        "title": "Reveal in Explorer",
+        "category": "Fav Files"
+      },
+      {
+        "command": "skFavFiles.copyPath",
+        "title": "Copy Path",
+        "category": "Fav Files"
+      },
+      {
+        "command": "skFavFiles.copyRelativePath",
+        "title": "Copy Relative Path",
+        "category": "Fav Files"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "skFavFiles.add",
+          "when": "false"
+        },
+        {
+          "command": "skFavFiles.remove",
+          "when": "false"
+        },
+        {
+          "command": "skFavFiles.toggle",
+          "when": "workbenchState != empty"
+        },
+        {
+          "command": "skFavFiles.openEntry",
+          "when": "false"
+        },
+        {
+          "command": "skFavFiles.removeEntry",
+          "when": "false"
+        },
+        {
+          "command": "skFavFiles.removeGroup",
+          "when": "false"
+        },
+        {
+          "command": "skFavFiles.reveal",
+          "when": "false"
+        },
+        {
+          "command": "skFavFiles.copyPath",
+          "when": "false"
+        },
+        {
+          "command": "skFavFiles.copyRelativePath",
+          "when": "false"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "skFavFiles.add",
+          "when": "!explorerResourceIsFolder && !(resourcePath in skFavFiles.paths)",
+          "group": "8_favorites"
+        },
+        {
+          "command": "skFavFiles.remove",
+          "when": "!explorerResourceIsFolder && resourcePath in skFavFiles.paths",
+          "group": "8_favorites"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "skFavFiles.add",
+          "when": "resourceScheme == file && !(resourcePath in skFavFiles.paths)",
+          "group": "navigation"
+        },
+        {
+          "command": "skFavFiles.remove",
+          "when": "resourceScheme == file && resourcePath in skFavFiles.paths",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "skFavFiles.removeEntry",
+          "when": "view == skFavFiles.list && viewItem =~ /^skFavFile/",
+          "group": "inline"
+        },
+        {
+          "command": "skFavFiles.reveal",
+          "when": "view == skFavFiles.list && viewItem == skFavFile",
+          "group": "1_navigation"
+        },
+        {
+          "command": "skFavFiles.copyPath",
+          "when": "view == skFavFiles.list && viewItem =~ /^skFavFile/",
+          "group": "2_copy@1"
+        },
+        {
+          "command": "skFavFiles.copyRelativePath",
+          "when": "view == skFavFiles.list && viewItem =~ /^skFavFile/",
+          "group": "2_copy@2"
+        },
+        {
+          "command": "skFavFiles.removeEntry",
+          "when": "view == skFavFiles.list && viewItem =~ /^skFavFile/",
+          "group": "3_remove"
+        },
+        {
+          "command": "skFavFiles.removeGroup",
+          "when": "view == skFavFiles.list && viewItem == skFavGroup",
+          "group": "3_remove"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "skFavFiles.favoriteForeground",
+        "description": "Star and file name of a favorite file in Explorer, editor tabs and the Favorites panel",
+        "defaults": {
+          "dark": "#E5C07B",
+          "light": "#B07800",
+          "highContrast": "#FFD700"
+        }
+      }
+    ]
+  }
+}
